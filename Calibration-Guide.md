@@ -30,7 +30,7 @@ _Compute camera pose in robot frame. Redo if camera or robot are relocated._
 
 2. Make sure marker is not occluded in the camera frame. Run ```python capture_image.py --cam=[left/right]```. Verify you're viewing the correct camera if multiple cameras are plugged in; change the ```--cam``` argument if not. Press SPACE to capture an image and then ESC to quit. 
 3. Compute the transformation from tag to camera frame: ```python tag_to_camera.py --cam=[left/right]```
-4. Touch each corner of the ArUco marker (in the order specified by the image below) with the robot end-effector and capture the end-effector positions in each state. Copy these xyz coordinates into ```~/aruco_camera_calibration/autolab_aruco/ee_positions.yaml```. There is a script named ```capture_ee_positions.py``` in ```~/aruco_camera_calibration/autolab_aruco/``` that captures and saves the EE positions for the Franka Emika Panda arm.
+4. Touch each corner of the ArUco marker (in the order specified by the image below) with the robot end-effector and capture the end-effector positions in each state. Copy these xyz coordinates into ```~/aruco_camera_calibration/autolab_aruco/ee_positions.yaml```. You may use the provided ```capture_ee_positions.py``` script to capture and append a single EE position (for the Franka Emika Panda arm) to the ```ee_positions.txt``` file.
 <p align="center">
 <img src="https://github.com/HIRO-group/hiro-workflow/assets/2506958/2c35043c-0244-4760-8391-27b66740922b" width=20% height=20%>
 <img src="https://github.com/HIRO-group/hiro-workflow/assets/2506958/818de99e-9d4a-4820-8f32-f02dc84e620a" width=20% height=20%>
@@ -38,9 +38,9 @@ _Compute camera pose in robot frame. Redo if camera or robot are relocated._
 <img src="https://github.com/HIRO-group/hiro-workflow/assets/2506958/17c2b229-e2b6-4bb5-b433-18254d6f31f8" width=20% height=20%>
 </p>
 
-5. Compute the transformation from the tag to the robot frame: ```python tag_to_robot.py```
+5. Make sure the ```ee_positions.txt``` file contains only 4 lines, i.e., 1 xyz tuple per corner, in the order specified above. Compute the transformation from the tag to the robot frame: ```python tag_to_robot.py```
 6. Compute the transformation from the camera to the robot frame: ```python camera_to_robot.py```
-7. Export camera to robot transform to ```yaml```: ```python transform_to_yaml.py --filename=....tf```
+7. Export camera to robot transform to ```yaml```: ```python transform_to_yaml.py --filename=T_cam_robot.tf```
 8. Verify calibration by positioning the yellow AprilTag object anywhere on the table and moving end-effector to object location: ```test```. Check for XY position accuracy and z-orientation alignment of EE with object.
 <p align="center">
 <img src="https://github.com/HIRO-group/hiro-workflow/assets/2506958/af26ef48-85c9-4fd7-b781-89cef3b094fd" width=25% height=25%>
